@@ -8,6 +8,7 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Date;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\RateLimiter;
+use Illuminate\Support\Facades\URL;
 use Illuminate\Support\ServiceProvider;
 use Illuminate\Validation\Rules\Password;
 
@@ -27,6 +28,11 @@ class AppServiceProvider extends ServiceProvider
     public function boot(): void
     {
         $this->configureDefaults();
+
+        // Every link we build in production is https, even if the hop from Cloudflare is plain http.
+        if ($this->app->isProduction()) {
+            URL::forceScheme('https');
+        }
 
         // Each inbox may take 120 API requests a minute.
         RateLimiter::for('capture', fn (Request $request) => Limit::perMinute(120)
