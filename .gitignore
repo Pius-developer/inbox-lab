@@ -43,3 +43,7 @@ yarn-error.log
 /boost.json
 /opencode.json
 /opencode.jsonc
+
+# Personal notes (kept off GitHub)
+/DEPLOY.md
+/LEARN.md
