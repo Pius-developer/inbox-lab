@@ -25,7 +25,7 @@ export function Postmark({
     if (r === null) {
         return (
             <span
-                className={cn('postmark animate-pulse text-muted-foreground', dims, className)}
+                className={cn('postmark shrink-0 animate-pulse text-muted-foreground', dims, className)}
                 title="Checking…"
             >
                 …
@@ -35,7 +35,7 @@ export function Postmark({
 
     return (
         <span
-            className={cn('postmark -rotate-6 font-bold', TONE[r], dims, className)}
+            className={cn('postmark shrink-0 -rotate-6 font-bold', TONE[r], dims, className)}
             title={`Spam score ${score} (${LABEL[r]}). Lower is better; 5 or more is likely spam.`}
         >
             <span className="leading-none">{score?.toFixed(1)}</span>

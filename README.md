@@ -1,5 +1,7 @@
 # Inbox Lab
 
+![Inbox Lab](docs/flyer.png)
+
 **See every email your app sends, before your users do.**
 
 Inbox Lab is a test inbox for developers. Point your app's local or staging mail at an inbox instead
