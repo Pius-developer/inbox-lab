@@ -7,6 +7,7 @@ use Illuminate\Contracts\Auth\MustVerifyEmail;
 use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Attributes\Hidden;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
+use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
 use Illuminate\Support\Carbon;
@@ -46,5 +47,21 @@ class User extends Authenticatable implements MustVerifyEmail, PasskeyUser
             'password' => 'hashed',
             'two_factor_confirmed_at' => 'datetime',
         ];
+    }
+
+    protected static function booted(): void
+    {
+        // Delete emails one by one so their attachment files go too (the database cascade wouldn't).
+        static::deleting(function (User $user) {
+            $user->inboxes()->each(function (Inbox $inbox) {
+                $inbox->messages()->each(fn (Message $m) => $m->delete());
+            });
+        });
+    }
+
+    /** @return HasMany<Inbox, $this> */
+    public function inboxes(): HasMany
+    {
+        return $this->hasMany(Inbox::class);
     }
 }
